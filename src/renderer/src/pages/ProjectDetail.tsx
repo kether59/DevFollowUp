@@ -7,17 +7,30 @@ import {
   Github,
   ExternalLink,
   Plus,
-  MoreHorizontal,
   Settings
 } from 'lucide-react'
 import type { Project, Task, TaskStatus } from '../types'
 import {
   PROJECT_STATUS_LABELS,
-  PROJECT_STATUS_COLORS,
   TASK_STATUS_LABELS
 } from '../types'
 
 const COLUMNS: TaskStatus[] = ['backlog', 'todo', 'in_progress', 'review', 'done']
+
+const COLUMN_STYLES: Record<TaskStatus, { header: string; pin: string }> = {
+  backlog: { header: 'text-stone-600', pin: 'bg-stone-400' },
+  todo: { header: 'text-sky-700', pin: 'bg-sky-500' },
+  in_progress: { header: 'text-amber-700', pin: 'bg-amber-400' },
+  review: { header: 'text-violet-700', pin: 'bg-violet-500' },
+  done: { header: 'text-emerald-700', pin: 'bg-emerald-500' }
+}
+
+const STATUS_BADGE: Record<string, string> = {
+  initialized: 'bg-amber-100 text-amber-800',
+  in_development: 'bg-sky-100 text-sky-800',
+  functional: 'bg-emerald-100 text-emerald-800',
+  in_production: 'bg-violet-100 text-violet-800'
+}
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
@@ -104,7 +117,7 @@ export default function ProjectDetail() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full text-slate-500">
+      <div className="flex items-center justify-center h-full text-stone-500">
         Chargement…
       </div>
     )
@@ -113,9 +126,9 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="p-8">
-        <p className="text-slate-400">Projet introuvable.</p>
-        <Link to="/" className="text-sky-400 text-sm mt-2 inline-block">
-          ← Retour au dashboard
+        <p className="text-stone-500">Projet introuvable.</p>
+        <Link to="/" className="text-sky-600 text-sm mt-2 inline-block">
+          ← Retour aux projets
         </Link>
       </div>
     )
@@ -124,37 +137,37 @@ export default function ProjectDetail() {
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
-      <div className="border-b border-slate-800 bg-slate-900/50 px-8 py-5">
+      <div className="border-b border-stone-300/80 bg-white/70 backdrop-blur-sm px-8 py-4">
         <div className="flex items-start justify-between gap-4">
           <div>
             <Link
               to="/"
-              className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-300 mb-2"
+              className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-slate-700 mb-2"
             >
               <ArrowLeft size={14} />
-              Dashboard
+              Mes projets
             </Link>
-            <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-white">{project.name}</h1>
+            <div className="flex items-center gap-3 flex-wrap">
+              <h1 className="text-2xl font-bold text-slate-800">{project.name}</h1>
               <span
-                className={`text-xs font-medium px-2.5 py-1 rounded-full text-white ${PROJECT_STATUS_COLORS[project.status]}`}
+                className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_BADGE[project.status] || STATUS_BADGE.initialized}`}
               >
                 {PROJECT_STATUS_LABELS[project.status]}
               </span>
             </div>
             {project.description && (
-              <p className="text-slate-400 text-sm mt-1 max-w-2xl">
+              <p className="text-stone-500 text-sm mt-1 max-w-2xl">
                 {project.description}
               </p>
             )}
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
             {project.localPath && (
               <>
                 <button
                   onClick={handleOpenFolder}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
                   title="Ouvrir le dossier"
                 >
                   <FolderOpen size={15} />
@@ -162,11 +175,15 @@ export default function ProjectDetail() {
                 </button>
                 <button
                   onClick={handleOpenIde}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
                   title="Ouvrir dans l’IDE"
                 >
                   <Code2 size={15} />
-                  {project.ide === 'idea' ? 'IntelliJ' : project.ide === 'code' ? 'VS Code' : 'IDE'}
+                  {project.ide === 'idea'
+                    ? 'IntelliJ'
+                    : project.ide === 'code'
+                      ? 'VS Code'
+                      : 'IDE'}
                 </button>
               </>
             )}
@@ -174,14 +191,14 @@ export default function ProjectDetail() {
               <>
                 <button
                   onClick={handleOpenGithub}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
                 >
                   <Github size={15} />
                   Repo
                 </button>
                 <button
                   onClick={handleOpenIssues}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
                 >
                   <ExternalLink size={15} />
                   Issues
@@ -190,7 +207,7 @@ export default function ProjectDetail() {
             )}
             <Link
               to={`/project/${project.id}/edit`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
               title="Modifier la configuration"
             >
               <Settings size={15} />
@@ -205,43 +222,42 @@ export default function ProjectDetail() {
         <div className="flex gap-4 min-w-max h-full">
           {COLUMNS.map((col) => {
             const colTasks = tasks.filter((t) => t.status === col)
+            const style = COLUMN_STYLES[col]
             return (
               <div
                 key={col}
-                className="w-64 flex-shrink-0 flex flex-col bg-slate-900/40 rounded-xl border border-slate-800"
+                className="w-64 flex-shrink-0 flex flex-col board-column"
               >
-                <div className="px-3 py-2.5 border-b border-slate-800 flex items-center justify-between">
-                  <span className="text-sm font-medium text-slate-300">
+                <div className="px-3 py-2.5 border-b border-dashed border-stone-300/80 flex items-center gap-2">
+                  <span className={`w-2.5 h-2.5 rounded-full ${style.pin}`} />
+                  <span className={`text-sm font-semibold ${style.header}`}>
                     {TASK_STATUS_LABELS[col]}
                   </span>
-                  <span className="text-xs text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded">
+                  <span className="ml-auto text-xs text-stone-400 bg-white/80 px-1.5 py-0.5 rounded">
                     {colTasks.length}
                   </span>
                 </div>
 
                 <div className="flex-1 p-2 space-y-2 overflow-y-auto">
                   {colTasks.map((task) => (
-                    <div
-                      key={task.id}
-                      className="bg-slate-800/80 border border-slate-700/60 rounded-lg p-3 group"
-                    >
-                      <p className="text-sm text-slate-200 leading-snug">
+                    <div key={task.id} className="task-card p-3 group">
+                      <p className="text-sm text-slate-800 leading-snug">
                         {task.title}
                       </p>
                       {task.githubIssueNumber && (
-                        <p className="text-[11px] text-sky-400 mt-1">
+                        <p className="text-[11px] text-sky-600 mt-1">
                           #{task.githubIssueNumber}
                         </p>
                       )}
-                      <div className="mt-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="mt-2 flex flex-wrap gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         {COLUMNS.filter((c) => c !== col).map((target) => (
                           <button
                             key={target}
                             onClick={() => moveTask(task.id, target)}
-                            className="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-400"
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-600 border border-stone-200"
                             title={`Déplacer vers ${TASK_STATUS_LABELS[target]}`}
                           >
-                            → {TASK_STATUS_LABELS[target].slice(0, 4)}
+                            → {TASK_STATUS_LABELS[target].slice(0, 5)}
                           </button>
                         ))}
                       </div>
@@ -250,14 +266,17 @@ export default function ProjectDetail() {
                 </div>
 
                 {col === 'todo' && (
-                  <form onSubmit={handleAddTask} className="p-2 border-t border-slate-800">
+                  <form
+                    onSubmit={handleAddTask}
+                    className="p-2 border-t border-dashed border-stone-300/80"
+                  >
                     <div className="flex gap-1">
                       <input
                         type="text"
                         value={newTaskTitle}
                         onChange={(e) => setNewTaskTitle(e.target.value)}
                         placeholder="Nouvelle tâche…"
-                        className="flex-1 text-sm px-2 py-1.5 bg-slate-950 border border-slate-700 rounded-md text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                        className="flex-1 text-sm px-2 py-1.5 bg-white border border-stone-300 rounded-md text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
                       />
                       <button
                         type="submit"

@@ -33,7 +33,7 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full text-slate-500">
+      <div className="flex items-center justify-center h-full text-stone-500">
         Chargement…
       </div>
     )
@@ -41,22 +41,22 @@ export default function SettingsPage() {
 
   return (
     <div className="p-8 max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold text-white mb-2">Paramètres</h2>
-      <p className="text-slate-400 text-sm mb-8">
+      <h2 className="text-2xl font-bold text-slate-800 mb-2">Paramètres</h2>
+      <p className="text-stone-500 text-sm mb-8">
         Configuration de l’application et de l’intégration GitHub.
       </p>
 
       <form onSubmit={handleSave} className="space-y-8">
         {/* GitHub Token */}
-        <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-white mb-1">GitHub</h3>
-          <p className="text-sm text-slate-400 mb-4">
+        <section className="bg-white/70 border border-stone-300 rounded-xl p-6">
+          <h3 className="text-lg font-semibold text-slate-800 mb-1">GitHub</h3>
+          <p className="text-sm text-stone-500 mb-4">
             Un token est nécessaire pour synchroniser les issues, les pull requests et
             les projets GitHub.
           </p>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               Personal Access Token
             </label>
             <div className="relative">
@@ -64,22 +64,22 @@ export default function SettingsPage() {
                 type={showToken ? 'text' : 'password'}
                 value={githubToken}
                 onChange={(e) => setGithubToken(e.target.value)}
-                className="w-full px-3 py-2 pr-10 bg-slate-950 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 font-mono text-sm"
+                className="w-full px-3 py-2 pr-10 bg-[#f4f1ea] border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60 font-mono text-sm"
                 placeholder="github_pat_… ou ghp_…"
               />
               <button
                 type="button"
                 onClick={() => setShowToken(!showToken)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-300"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-stone-500 hover:text-slate-700"
               >
                 {showToken ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
           </div>
 
-          <div className="bg-slate-950/60 border border-slate-800 rounded-lg p-4 text-sm text-slate-400 space-y-2">
-            <p className="font-medium text-slate-300">Comment obtenir un token :</p>
-            <ol className="list-decimal list-inside space-y-1 text-slate-400">
+          <div className="bg-[#f4f1ea]/60 border border-stone-300 rounded-lg p-4 text-sm text-stone-500 space-y-2">
+            <p className="font-medium text-slate-700">Comment obtenir un token :</p>
+            <ol className="list-decimal list-inside space-y-1 text-stone-500">
               <li>
                 Va sur{' '}
                 <button
@@ -96,8 +96,8 @@ export default function SettingsPage() {
                 </button>
               </li>
               <li>
-                Clique sur <strong className="text-slate-300">Generate new token</strong>{' '}
-                → <strong className="text-slate-300">Fine-grained token</strong>
+                Clique sur <strong className="text-slate-700">Generate new token</strong>{' '}
+                → <strong className="text-slate-700">Fine-grained token</strong>
               </li>
               <li>
                 Donne un nom (ex. « DevFollowUp »), choisis une expiration, et sélectionne
@@ -122,29 +122,29 @@ export default function SettingsPage() {
               </li>
               <li>Génère le token et colle-le ici (il ne sera plus visible ensuite).</li>
             </ol>
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-stone-500 mt-2">
               Le token est stocké localement sur ta machine, jamais envoyé ailleurs.
             </p>
           </div>
         </section>
 
         {/* Default IDE */}
-        <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-white mb-1">IDE par défaut</h3>
-          <p className="text-sm text-slate-400 mb-4">
+        <section className="bg-white/70 border border-stone-300 rounded-xl p-6">
+          <h3 className="text-lg font-semibold text-slate-800 mb-1">IDE par défaut</h3>
+          <p className="text-sm text-stone-500 mb-4">
             Utilisé pour les nouveaux projets (modifiable ensuite par projet).
           </p>
           <select
             value={defaultIde}
             onChange={(e) => setDefaultIde(e.target.value as IdeType)}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-[#f4f1ea] border border-stone-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
           >
             <option value="idea">IntelliJ IDEA (Community / Ultimate)</option>
             <option value="code">Visual Studio Code</option>
             <option value="webstorm">WebStorm</option>
             <option value="pycharm">PyCharm</option>
           </select>
-          <p className="text-xs text-slate-500 mt-2">
+          <p className="text-xs text-stone-500 mt-2">
             Assure-toi que la commande (<code>idea</code>, <code>code</code>…) est
             disponible dans le PATH de ton système.
           </p>

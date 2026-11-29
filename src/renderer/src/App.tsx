@@ -8,14 +8,14 @@ import EditProject from './pages/EditProject'
 
 function App() {
   return (
-    <div className="flex h-screen bg-slate-950">
+    <div className="flex h-screen bg-[#f4f1ea]">
       {/* Sidebar */}
-      <aside className="w-56 flex-shrink-0 border-r border-slate-800 bg-slate-900/80 flex flex-col">
-        <div className="px-5 py-5 border-b border-slate-800">
-          <h1 className="text-lg font-bold tracking-tight text-white">
-            Dev<span className="text-sky-400">FollowUp</span>
+      <aside className="w-56 flex-shrink-0 border-r border-stone-300/80 bg-[#ebe6db] flex flex-col">
+        <div className="px-5 py-5 border-b border-stone-300/70">
+          <h1 className="text-lg font-bold tracking-tight text-slate-800">
+            Dev<span className="text-sky-600">FollowUp</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">Suivi de projets</p>
+          <p className="text-xs text-stone-500 mt-0.5">Suivi de projets</p>
         </div>
 
         <nav className="flex-1 p-3 space-y-1">
@@ -25,13 +25,13 @@ function App() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-sky-500/15 text-sky-400'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  ? 'bg-white text-sky-700 shadow-sm border border-stone-200'
+                  : 'text-stone-600 hover:bg-white/70 hover:text-slate-800'
               }`
             }
           >
             <LayoutDashboard size={18} />
-            Dashboard
+            Mes projets
           </NavLink>
 
           <NavLink
@@ -39,8 +39,8 @@ function App() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-sky-500/15 text-sky-400'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  ? 'bg-white text-sky-700 shadow-sm border border-stone-200'
+                  : 'text-stone-600 hover:bg-white/70 hover:text-slate-800'
               }`
             }
           >
@@ -53,8 +53,8 @@ function App() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-sky-500/15 text-sky-400'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  ? 'bg-white text-sky-700 shadow-sm border border-stone-200'
+                  : 'text-stone-600 hover:bg-white/70 hover:text-slate-800'
               }`
             }
           >
@@ -63,13 +63,13 @@ function App() {
           </NavLink>
         </nav>
 
-        <div className="p-4 border-t border-slate-800 text-xs text-slate-600">
+        <div className="p-4 border-t border-stone-300/70 text-xs text-stone-500">
           v0.1.0 · MVP
         </div>
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 overflow-auto whiteboard-bg">
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/project/:id" element={<ProjectDetail />} />

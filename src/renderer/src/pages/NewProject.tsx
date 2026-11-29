@@ -170,18 +170,18 @@ export default function NewProject() {
 
   return (
     <div className="p-8 max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold text-white mb-2">Nouveau projet</h2>
-      <p className="text-slate-400 text-sm mb-8">
+      <h2 className="text-2xl font-bold text-slate-800 mb-2">Nouveau projet</h2>
+      <p className="text-stone-500 text-sm mb-8">
         Importe depuis GitHub ou crée manuellement.
       </p>
 
       {/* ========== Section Import GitHub ========== */}
-      <section className="mb-10 bg-slate-900/50 border border-slate-800 rounded-xl p-5">
+      <section className="mb-10 bg-white/70 border border-stone-300 rounded-xl p-5">
         <div className="flex items-center gap-2 mb-3">
           <Github size={18} className="text-sky-400" />
-          <h3 className="font-semibold text-white">Importer depuis GitHub</h3>
+          <h3 className="font-semibold text-slate-800">Importer depuis GitHub</h3>
         </div>
-        <p className="text-sm text-slate-400 mb-4">
+        <p className="text-sm text-stone-500 mb-4">
           Colle un lien de dépôt. On récupère le nom, la description et un extrait du README.
         </p>
 
@@ -189,14 +189,14 @@ export default function NewProject() {
           <div className="relative flex-1">
             <Link2
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
             />
             <input
               type="text"
               value={githubUrl}
               onChange={(e) => setGithubUrl(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleFetchRepo()}
-              className="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-sm"
+              className="w-full pl-9 pr-3 py-2 bg-[#f4f1ea] border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60 text-sm"
               placeholder="https://github.com/owner/repo  ou  owner/repo"
             />
           </div>
@@ -212,18 +212,18 @@ export default function NewProject() {
         </div>
 
         {fetchError && (
-          <div className="mt-3 text-sm text-red-400 bg-red-950/40 border border-red-900/50 rounded-lg px-3 py-2">
+          <div className="mt-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
             {fetchError}
           </div>
         )}
 
         {/* Preview after fetch */}
         {repoInfo && (
-          <div className="mt-4 border border-slate-700 rounded-lg p-4 bg-slate-950/60 space-y-3">
+          <div className="mt-4 border border-stone-300 rounded-lg p-4 bg-[#f4f1ea]/60 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-white">{repoInfo.fullName}</p>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="font-medium text-slate-800">{repoInfo.fullName}</p>
+                <p className="text-xs text-stone-500 mt-0.5">
                   {repoInfo.language && <span>{repoInfo.language} · </span>}
                   ★ {repoInfo.stars}
                   {repoInfo.isPrivate && <span className="ml-2 text-amber-400">privé</span>}
@@ -242,7 +242,7 @@ export default function NewProject() {
             </div>
 
             {(repoInfo.description || repoInfo.readmeSummary) && (
-              <p className="text-sm text-slate-300 line-clamp-4">
+              <p className="text-sm text-slate-700 line-clamp-4">
                 {repoInfo.description || repoInfo.readmeSummary}
               </p>
             )}
@@ -265,13 +265,13 @@ export default function NewProject() {
                 type="button"
                 onClick={handleSelectLocalAndCreate}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-200 hover:bg-stone-300 text-slate-800 text-sm rounded-lg transition-colors"
               >
                 <FolderOpen size={14} />
                 Sélectionner un clone local
               </button>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-stone-500">
               « Cloner » demande où placer le dépôt puis lance <code>git clone</code>.
               « Sélectionner » pointe vers un dossier déjà cloné sur ta machine.
             </p>
@@ -281,44 +281,44 @@ export default function NewProject() {
 
       {/* ========== Formulaire manuel ========== */}
       <form onSubmit={handleSubmit} className="space-y-6">
-        <h3 className="font-semibold text-white border-b border-slate-800 pb-2">
+        <h3 className="font-semibold text-slate-800 border-b border-stone-300 pb-2">
           Ou créer manuellement
         </h3>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Nom du projet *
           </label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
             placeholder="Mon super projet"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Description
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 resize-none"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60 resize-none"
             placeholder="Résumé du projet (pré-rempli depuis le README si import GitHub)…"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Statut
           </label>
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
           >
             {Object.entries(PROJECT_STATUS_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
@@ -329,7 +329,7 @@ export default function NewProject() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Chemin local
           </label>
           <div className="flex gap-2">
@@ -337,13 +337,13 @@ export default function NewProject() {
               type="text"
               value={localPath}
               onChange={(e) => setLocalPath(e.target.value)}
-              className="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              className="flex-1 px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
               placeholder="C:\dev\mon-projet ou /Users/…"
             />
             <button
               type="button"
               onClick={handleSelectFolder}
-              className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+              className="px-3 py-2 bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-lg text-slate-700 transition-colors"
               title="Parcourir"
             >
               <FolderOpen size={18} />
@@ -353,39 +353,39 @@ export default function NewProject() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               GitHub Owner
             </label>
             <input
               type="text"
               value={githubOwner}
               onChange={(e) => setGithubOwner(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
               placeholder="username ou org"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               GitHub Repo
             </label>
             <input
               type="text"
               value={githubRepo}
               onChange={(e) => setGithubRepo(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
               placeholder="nom-du-repo"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             IDE préféré
           </label>
           <select
             value={ide}
             onChange={(e) => setIde(e.target.value as IdeType)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
           >
             <option value="idea">IntelliJ IDEA</option>
             <option value="code">VS Code</option>
@@ -396,7 +396,7 @@ export default function NewProject() {
         </div>
 
         {error && (
-          <div className="text-sm text-red-400 bg-red-950/40 border border-red-900/50 rounded-lg px-3 py-2">
+          <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
             {error}
           </div>
         )}
@@ -413,7 +413,7 @@ export default function NewProject() {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="px-5 py-2.5 text-slate-400 hover:text-white text-sm transition-colors"
+            className="px-5 py-2.5 text-stone-500 hover:text-slate-800 text-sm transition-colors"
           >
             Annuler
           </button>

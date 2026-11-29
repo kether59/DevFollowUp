@@ -1,12 +1,29 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, FolderGit2, Github, Code2 } from 'lucide-react'
-import type { Project } from '../types'
-import { PROJECT_STATUS_LABELS, PROJECT_STATUS_COLORS } from '../types'
+import type { Project, ProjectStatus } from '../types'
+import { PROJECT_STATUS_LABELS } from '../types'
 
-declare global {
-  interface Window {
-    api: any
+const STICKY_COLORS: Record<ProjectStatus, { bg: string; pin: string; badge: string }> = {
+  initialized: {
+    bg: 'bg-[#fef9c3]',
+    pin: 'bg-amber-400',
+    badge: 'bg-amber-200 text-amber-900'
+  },
+  in_development: {
+    bg: 'bg-[#dbeafe]',
+    pin: 'bg-sky-500',
+    badge: 'bg-sky-200 text-sky-900'
+  },
+  functional: {
+    bg: 'bg-[#d1fae5]',
+    pin: 'bg-emerald-500',
+    badge: 'bg-emerald-200 text-emerald-900'
+  },
+  in_production: {
+    bg: 'bg-[#e9d5ff]',
+    pin: 'bg-violet-500',
+    badge: 'bg-violet-200 text-violet-900'
   }
 }
 
@@ -32,8 +49,8 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full">
-        <div className="text-slate-500">Chargement des projets…</div>
+      <div className="flex items-center justify-center h-full text-stone-500">
+        Chargement des projets…
       </div>
     )
   }
@@ -42,15 +59,16 @@ export default function Dashboard() {
     <div className="p-8 max-w-7xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-bold text-white">Projets</h2>
-          <p className="text-slate-400 text-sm mt-1">
-            {projects.length} projet{projects.length !== 1 ? 's' : ''} suivi
-            {projects.length !== 1 ? 's' : ''}
+          <h2 className="text-2xl font-bold text-slate-800">Mes projets</h2>
+          <p className="text-stone-500 text-sm mt-1">
+            {projects.length === 0
+              ? 'Aucun projet pour le moment'
+              : `${projects.length} projet${projects.length > 1 ? 's' : ''} sur le tableau`}
           </p>
         </div>
         <Link
           to="/new"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg shadow-sm transition-colors"
         >
           <Plus size={16} />
           Nouveau projet
@@ -58,14 +76,14 @@ export default function Dashboard() {
       </div>
 
       {projects.length === 0 ? (
-        <div className="border border-dashed border-slate-700 rounded-xl p-16 text-center">
-          <FolderGit2 className="mx-auto text-slate-600 mb-4" size={48} />
-          <h3 className="text-lg font-medium text-slate-300 mb-2">
-            Aucun projet pour le moment
+        <div className="border-2 border-dashed border-stone-300 rounded-xl p-16 text-center bg-white/40">
+          <FolderGit2 className="mx-auto text-stone-400 mb-4" size={48} />
+          <h3 className="text-lg font-medium text-slate-700 mb-2">
+            Tableau vide
           </h3>
-          <p className="text-slate-500 text-sm mb-6 max-w-md mx-auto">
-            Ajoute ton premier projet local ou un repo GitHub pour commencer à suivre
-            l’avancement, les tickets et les PR.
+          <p className="text-stone-500 text-sm mb-6 max-w-md mx-auto">
+            Ajoute ton premier projet local ou importe un repo GitHub pour commencer
+            à coller des fiches sur le tableau.
           </p>
           <Link
             to="/new"
@@ -76,74 +94,64 @@ export default function Dashboard() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {projects.map((project) => (
-            <Link
-              key={project.id}
-              to={`/project/${project.id}`}
-              className="group block bg-slate-900/60 border border-slate-800 hover:border-slate-600 rounded-xl p-5 transition-all hover:shadow-lg hover:shadow-sky-900/10"
-            >
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <h3 className="font-semibold text-white group-hover:text-sky-300 transition-colors line-clamp-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {projects.map((project, index) => {
+            const colors = STICKY_COLORS[project.status] || STICKY_COLORS.initialized
+            // Slight random rotation feel via index
+            const rotate = index % 3 === 0 ? '-rotate-1' : index % 3 === 1 ? 'rotate-1' : 'rotate-0'
+            return (
+              <Link
+                key={project.id}
+                to={`/project/${project.id}`}
+                className={`sticky-card block p-4 ${colors.bg} ${rotate}`}
+              >
+                <div className={`pin ${colors.pin}`} />
+                <h3 className="font-semibold text-slate-800 text-center mb-2 line-clamp-2">
                   {project.name}
                 </h3>
-                <span
-                  className={`shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-full text-white ${PROJECT_STATUS_COLORS[project.status]}`}
-                >
-                  {PROJECT_STATUS_LABELS[project.status]}
-                </span>
-              </div>
 
-              {project.description && (
-                <p className="text-sm text-slate-400 line-clamp-2 mb-4">
-                  {project.description}
-                </p>
-              )}
-
-              {project.lastTicketTitle && (
-                <div className="mb-4 px-3 py-2 bg-slate-800/60 rounded-lg border border-slate-700/50">
-                  <p className="text-[11px] uppercase tracking-wide text-slate-500 mb-0.5">
-                    Dernier ticket
-                  </p>
-                  <p className="text-sm text-slate-200 line-clamp-1">
-                    {project.lastTicketTitle}
-                  </p>
-                </div>
-              )}
-
-              <div className="flex items-center gap-3 text-xs text-slate-500">
-                {project.localPath && (
-                  <span className="flex items-center gap-1">
-                    <Code2 size={12} />
-                    Local
+                <div className="flex justify-center mb-3">
+                  <span
+                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${colors.badge}`}
+                  >
+                    {PROJECT_STATUS_LABELS[project.status]}
                   </span>
-                )}
-                {project.githubOwner && project.githubRepo && (
-                  <span className="flex items-center gap-1">
-                    <Github size={12} />
-                    {project.githubOwner}/{project.githubRepo}
-                  </span>
-                )}
-              </div>
-
-              {project.screenshots && project.screenshots.length > 0 && (
-                <div className="mt-4 flex gap-2 overflow-hidden">
-                  {project.screenshots.slice(0, 3).map((s) => (
-                    <div
-                      key={s.id}
-                      className="w-16 h-10 rounded bg-slate-800 border border-slate-700 overflow-hidden"
-                      title={s.caption || ''}
-                    >
-                      {/* In production we would use a custom protocol to load local images */}
-                      <div className="w-full h-full bg-slate-700 flex items-center justify-center text-[10px] text-slate-500">
-                        img
-                      </div>
-                    </div>
-                  ))}
                 </div>
-              )}
-            </Link>
-          ))}
+
+                {project.description && (
+                  <p className="text-xs text-slate-600 line-clamp-3 mb-3 text-center leading-relaxed">
+                    {project.description}
+                  </p>
+                )}
+
+                {project.lastTicketTitle && (
+                  <div className="mb-3 px-2.5 py-1.5 bg-white/60 rounded border border-black/5">
+                    <p className="text-[10px] uppercase tracking-wide text-stone-500 mb-0.5">
+                      Dernier ticket
+                    </p>
+                    <p className="text-xs text-slate-700 line-clamp-1 font-medium">
+                      {project.lastTicketTitle}
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-center gap-3 text-[11px] text-stone-500 pt-1">
+                  {project.localPath && (
+                    <span className="flex items-center gap-1">
+                      <Code2 size={11} />
+                      Local
+                    </span>
+                  )}
+                  {project.githubOwner && project.githubRepo && (
+                    <span className="flex items-center gap-1">
+                      <Github size={11} />
+                      GitHub
+                    </span>
+                  )}
+                </div>
+              </Link>
+            )
+          })}
         </div>
       )}
     </div>

@@ -100,7 +100,7 @@ export default function EditProject() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full text-slate-500">
+      <div className="flex items-center justify-center h-full text-stone-500">
         Chargement…
       </div>
     )
@@ -110,50 +110,50 @@ export default function EditProject() {
     <div className="p-8 max-w-2xl mx-auto">
       <Link
         to={`/project/${id}`}
-        className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-300 mb-4"
+        className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-slate-700 mb-4"
       >
         <ArrowLeft size={14} />
         Retour au projet
       </Link>
 
-      <h2 className="text-2xl font-bold text-white mb-2">Configuration du projet</h2>
-      <p className="text-slate-400 text-sm mb-8">
+      <h2 className="text-2xl font-bold text-slate-800 mb-2">Configuration du projet</h2>
+      <p className="text-stone-500 text-sm mb-8">
         Modifie les informations ou supprime le projet.
       </p>
 
       <form onSubmit={handleSave} className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Nom du projet *
           </label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Description
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 resize-none"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60 resize-none"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Statut
           </label>
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
           >
             {Object.entries(PROJECT_STATUS_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
@@ -164,7 +164,7 @@ export default function EditProject() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Chemin local
           </label>
           <div className="flex gap-2">
@@ -172,13 +172,13 @@ export default function EditProject() {
               type="text"
               value={localPath}
               onChange={(e) => setLocalPath(e.target.value)}
-              className="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              className="flex-1 px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
               placeholder="C:\dev\mon-projet ou /Users/…"
             />
             <button
               type="button"
               onClick={handleSelectFolder}
-              className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors"
+              className="px-3 py-2 bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-lg text-slate-700 transition-colors"
               title="Parcourir"
             >
               <FolderOpen size={18} />
@@ -188,39 +188,39 @@ export default function EditProject() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               GitHub Owner
             </label>
             <input
               type="text"
               value={githubOwner}
               onChange={(e) => setGithubOwner(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
               placeholder="username ou org"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               GitHub Repo
             </label>
             <input
               type="text"
               value={githubRepo}
               onChange={(e) => setGithubRepo(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
               placeholder="nom-du-repo"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             IDE préféré
           </label>
           <select
             value={ide}
             onChange={(e) => setIde(e.target.value as IdeType)}
-            className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+            className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400/60"
           >
             <option value="idea">IntelliJ IDEA</option>
             <option value="code">VS Code</option>
@@ -232,21 +232,21 @@ export default function EditProject() {
 
         {ide === 'custom' && (
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               Commande IDE personnalisée
             </label>
             <input
               type="text"
               value={customIdeCommand}
               onChange={(e) => setCustomIdeCommand(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 font-mono text-sm"
+              className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-slate-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-400/60 font-mono text-sm"
               placeholder="ex. code ou idea64.exe"
             />
           </div>
         )}
 
         {error && (
-          <div className="text-sm text-red-400 bg-red-950/40 border border-red-900/50 rounded-lg px-3 py-2">
+          <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
             {error}
           </div>
         )}
@@ -263,7 +263,7 @@ export default function EditProject() {
           <button
             type="button"
             onClick={() => navigate(`/project/${id}`)}
-            className="px-5 py-2.5 text-slate-400 hover:text-white text-sm transition-colors"
+            className="px-5 py-2.5 text-stone-500 hover:text-slate-800 text-sm transition-colors"
           >
             Annuler
           </button>
@@ -271,9 +271,9 @@ export default function EditProject() {
       </form>
 
       {/* Zone danger – suppression */}
-      <div className="mt-12 pt-8 border-t border-slate-800">
-        <h3 className="text-sm font-medium text-red-400 mb-2">Zone de danger</h3>
-        <p className="text-sm text-slate-500 mb-4">
+      <div className="mt-12 pt-8 border-t border-stone-300">
+        <h3 className="text-sm font-medium text-red-600 mb-2">Zone de danger</h3>
+        <p className="text-sm text-stone-500 mb-4">
           La suppression est définitive. Les tâches liées seront aussi effacées.
           Le dossier local sur le disque n’est pas touché.
         </p>
@@ -282,14 +282,14 @@ export default function EditProject() {
           <button
             type="button"
             onClick={handleDelete}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-red-950/50 hover:bg-red-900/60 border border-red-900/60 text-red-400 text-sm rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 hover:bg-red-100 border border-red-300 text-red-600 text-sm rounded-lg transition-colors"
           >
             <Trash2 size={16} />
             Supprimer ce projet
           </button>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm text-red-300">
+            <span className="text-sm text-red-700">
               Confirmer la suppression de « {name} » ?
             </span>
             <button
@@ -308,7 +308,7 @@ export default function EditProject() {
             <button
               type="button"
               onClick={() => setConfirmDelete(false)}
-              className="px-4 py-2 text-slate-400 hover:text-white text-sm"
+              className="px-4 py-2 text-stone-500 hover:text-slate-800 text-sm"
             >
               Annuler
             </button>
