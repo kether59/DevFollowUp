@@ -4,6 +4,8 @@ interface Window {
   api: {
     getSettings: () => Promise<{
       githubToken: string | null
+      oauthClientId: string | null
+      githubLogin: string | null
       defaultIde: string
       theme: string
     }>
@@ -56,5 +58,56 @@ interface Window {
       targetParentDir: string,
       repoName: string
     ) => Promise<{ success: boolean; path?: string; error?: string }>
+    fetchGitHubIssue: (
+      owner: string,
+      repo: string,
+      issueNumber: number
+    ) => Promise<
+      | {
+          success: true
+          data: {
+            number: number
+            title: string
+            body: string | null
+            state: 'open' | 'closed'
+            htmlUrl: string
+            user: string | null
+            assignees: string[]
+            labels: { name: string; color: string }[]
+            createdAt: string
+            updatedAt: string
+            isPullRequest: boolean
+          }
+        }
+      | { success: false; error: string }
+    >
+    oauthStart: (clientId: string) => Promise<
+      | {
+          success: true
+          data: {
+            device_code: string
+            user_code: string
+            verification_uri: string
+            expires_in: number
+            interval: number
+          }
+        }
+      | { success: false; error: string }
+    >
+    oauthPoll: (
+      clientId: string,
+      deviceCode: string,
+      interval: number,
+      expiresIn: number
+    ) => Promise<
+      | { success: true; token: string; scope: string }
+      | { success: false; error: string }
+    >
+    oauthVerify: (token: string) => Promise<
+      | { success: true; login: string; name: string | null; avatarUrl: string }
+      | { success: false; error: string }
+    >
+    oauthLogout: () => Promise<boolean>
   }
 }
+

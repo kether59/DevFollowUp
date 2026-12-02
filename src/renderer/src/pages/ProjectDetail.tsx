@@ -10,10 +10,8 @@ import {
   Settings
 } from 'lucide-react'
 import type { Project, Task, TaskStatus } from '../types'
-import {
-  PROJECT_STATUS_LABELS,
-  TASK_STATUS_LABELS
-} from '../types'
+import { PROJECT_STATUS_LABELS, TASK_STATUS_LABELS } from '../types'
+import TaskModal from '../components/TaskModal'
 
 const COLUMNS: TaskStatus[] = ['backlog', 'todo', 'in_progress', 'review', 'done']
 
@@ -32,6 +30,35 @@ const STATUS_BADGE: Record<string, string> = {
   in_production: 'bg-violet-100 text-violet-800'
 }
 
+const PRIORITY_DOT: Record<string, string> = {
+  high: 'bg-red-500',
+  medium: 'bg-amber-400',
+  low: 'bg-stone-300'
+}
+
+function shortId(id: string) {
+  return id.slice(0, 6).toUpperCase()
+}
+
+function Avatar({ login }: { login?: string | null }) {
+  if (!login) return null
+  return (
+    <img
+      src={`https://github.com/${login}.png?size=48`}
+      alt={login}
+      title={login}
+      className="w-6 h-6 rounded-full border border-stone-200 bg-stone-100 shrink-0"
+      onError={(e) => {
+        ;(e.target as HTMLImageElement).src =
+          'data:image/svg+xml,' +
+          encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect fill="#e7e5e4" width="24" height="24" rx="12"/><text x="12" y="16" text-anchor="middle" fill="#78716c" font-size="10">${login[0].toUpperCase()}</text></svg>`
+          )
+      }}
+    />
+  )
+}
+
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
   const [project, setProject] = useState<Project | null>(null)
@@ -39,6 +66,7 @@ export default function ProjectDetail() {
   const [loading, setLoading] = useState(true)
   const [newTaskTitle, setNewTaskTitle] = useState('')
   const [addingTask, setAddingTask] = useState(false)
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null)
 
   useEffect(() => {
     if (id) load()
@@ -156,7 +184,7 @@ export default function ProjectDetail() {
               </span>
             </div>
             {project.description && (
-              <p className="text-stone-500 text-sm mt-1 max-w-2xl">
+              <p className="text-stone-500 text-sm mt-1 max-w-2xl line-clamp-2">
                 {project.description}
               </p>
             )}
@@ -168,7 +196,6 @@ export default function ProjectDetail() {
                 <button
                   onClick={handleOpenFolder}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
-                  title="Ouvrir le dossier"
                 >
                   <FolderOpen size={15} />
                   Dossier
@@ -176,7 +203,6 @@ export default function ProjectDetail() {
                 <button
                   onClick={handleOpenIde}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
-                  title="Ouvrir dans l’IDE"
                 >
                   <Code2 size={15} />
                   {project.ide === 'idea'
@@ -208,7 +234,6 @@ export default function ProjectDetail() {
             <Link
               to={`/project/${project.id}/edit`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm bg-white hover:bg-stone-50 border border-stone-300 rounded-lg text-slate-700 transition-colors shadow-sm"
-              title="Modifier la configuration"
             >
               <Settings size={15} />
               Config
@@ -226,7 +251,7 @@ export default function ProjectDetail() {
             return (
               <div
                 key={col}
-                className="w-64 flex-shrink-0 flex flex-col board-column"
+                className="w-72 flex-shrink-0 flex flex-col board-column"
               >
                 <div className="px-3 py-2.5 border-b border-dashed border-stone-300/80 flex items-center gap-2">
                   <span className={`w-2.5 h-2.5 rounded-full ${style.pin}`} />
@@ -239,30 +264,75 @@ export default function ProjectDetail() {
                 </div>
 
                 <div className="flex-1 p-2 space-y-2 overflow-y-auto">
-                  {colTasks.map((task) => (
-                    <div key={task.id} className="task-card p-3 group">
-                      <p className="text-sm text-slate-800 leading-snug">
-                        {task.title}
-                      </p>
-                      {task.githubIssueNumber && (
-                        <p className="text-[11px] text-sky-600 mt-1">
-                          #{task.githubIssueNumber}
+                  {colTasks.map((task) => {
+                    const key = task.githubIssueNumber
+                      ? `#${task.githubIssueNumber}`
+                      : shortId(task.id)
+                    return (
+                      <button
+                        key={task.id}
+                        type="button"
+                        onClick={() => setSelectedTask(task)}
+                        className="task-card p-3 w-full text-left hover:border-sky-300 hover:shadow-md transition-all group"
+                      >
+                        {/* ID + priority */}
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <span className="text-[10px] font-mono font-semibold text-stone-400">
+                            {key}
+                          </span>
+                          {task.priority && (
+                            <span
+                              className={`w-2 h-2 rounded-full ${PRIORITY_DOT[task.priority] || PRIORITY_DOT.medium}`}
+                              title={`Priorité ${task.priority}`}
+                            />
+                          )}
+                        </div>
+
+                        {/* Title */}
+                        <p className="text-sm font-medium text-slate-800 leading-snug line-clamp-2">
+                          {task.title}
                         </p>
-                      )}
-                      <div className="mt-2 flex flex-wrap gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        {COLUMNS.filter((c) => c !== col).map((target) => (
-                          <button
-                            key={target}
-                            onClick={() => moveTask(task.id, target)}
-                            className="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-600 border border-stone-200"
-                            title={`Déplacer vers ${TASK_STATUS_LABELS[target]}`}
+
+                        {/* Summary */}
+                        {task.description && (
+                          <p className="text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">
+                            {task.description}
+                          </p>
+                        )}
+
+                        {/* Footer: assignee + move hints */}
+                        <div className="mt-2.5 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 min-h-[24px]">
+                            <Avatar login={task.assignee} />
+                            {task.assignee && (
+                              <span className="text-[11px] text-stone-500 truncate max-w-[80px]">
+                                {task.assignee}
+                              </span>
+                            )}
+                          </div>
+                          {/* Quick move – stop propagation so it doesn't open modal */}
+                          <div
+                            className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={(e) => e.stopPropagation()}
                           >
-                            → {TASK_STATUS_LABELS[target].slice(0, 5)}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                            {COLUMNS.filter((c) => c !== col)
+                              .slice(0, 2)
+                              .map((target) => (
+                                <button
+                                  key={target}
+                                  type="button"
+                                  onClick={() => moveTask(task.id, target)}
+                                  className="text-[9px] px-1 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-500 border border-stone-200"
+                                  title={`→ ${TASK_STATUS_LABELS[target]}`}
+                                >
+                                  {TASK_STATUS_LABELS[target].slice(0, 4)}
+                                </button>
+                              ))}
+                          </div>
+                        </div>
+                      </button>
+                    )
+                  })}
                 </div>
 
                 {col === 'todo' && (
@@ -293,6 +363,17 @@ export default function ProjectDetail() {
           })}
         </div>
       </div>
+
+      {/* Task detail modal */}
+      {selectedTask && (
+        <TaskModal
+          task={selectedTask}
+          project={project}
+          onClose={() => setSelectedTask(null)}
+          onSaved={load}
+          onDeleted={load}
+        />
+      )}
     </div>
   )
 }

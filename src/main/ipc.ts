@@ -14,7 +14,8 @@ import {
   addScreenshot
 } from './db'
 import { openInIde } from './ide'
-import { fetchRepoInfo, cloneRepository } from './github'
+import { fetchRepoInfo, cloneRepository, fetchIssue } from './github'
+import { requestDeviceCode, pollForAccessToken, fetchGitHubUser } from './oauth'
 import { join } from 'path'
 import { existsSync, mkdirSync, copyFileSync } from 'fs'
 import { v4 as uuidv4 } from 'uuid'
@@ -112,4 +113,33 @@ export function registerIpcHandlers() {
       return cloneRepository(cloneUrl, targetParentDir, repoName)
     }
   )
+
+  ipcMain.handle(
+    'github:fetch-issue',
+    async (_e, owner: string, repo: string, issueNumber: number) => {
+      return fetchIssue(owner, repo, issueNumber)
+    }
+  )
+
+  // ---------- OAuth Device Flow ----------
+  ipcMain.handle('oauth:start', async (_e, clientId: string) => {
+    return requestDeviceCode(clientId)
+  })
+
+  ipcMain.handle(
+    'oauth:poll',
+    async (_e, clientId: string, deviceCode: string, interval: number, expiresIn: number) => {
+      return pollForAccessToken(clientId, deviceCode, interval, expiresIn)
+    }
+  )
+
+  ipcMain.handle('oauth:verify', async (_e, token: string) => {
+    return fetchGitHubUser(token)
+  })
+
+  ipcMain.handle('oauth:logout', () => {
+    setSetting('githubToken', '')
+    setSetting('githubLogin', '')
+    return true
+  })
 }

@@ -54,6 +54,8 @@ interface Store {
 let store: Store = {
   settings: {
     githubToken: '',
+    oauthClientId: '',
+    githubLogin: '',
     defaultIde: 'idea',
     theme: 'system'
   },
@@ -104,6 +106,8 @@ export function initDatabase(): void {
 export function getSettings() {
   return {
     githubToken: store.settings.githubToken || null,
+    oauthClientId: store.settings.oauthClientId || null,
+    githubLogin: store.settings.githubLogin || null,
     defaultIde: store.settings.defaultIde || 'idea',
     theme: store.settings.theme || 'system'
   }

@@ -218,3 +218,40 @@ export function cloneRepository(
     })
   })
 }
+
+/**
+ * Fetch a single issue from a repository.
+ */
+export async function fetchIssue(owner: string, repo: string, issueNumber: number) {
+  const octokit = createOctokit()
+  try {
+    const { data } = await octokit.issues.get({
+      owner,
+      repo,
+      issue_number: issueNumber
+    })
+    return {
+      success: true as const,
+      data: {
+        number: data.number,
+        title: data.title,
+        body: data.body || null,
+        state: data.state as 'open' | 'closed',
+        htmlUrl: data.html_url,
+        user: data.user?.login || null,
+        assignees: (data.assignees || []).map((a: any) => a.login),
+        labels: (data.labels || []).map((l: any) =>
+          typeof l === 'string' ? { name: l, color: '999' } : { name: l.name, color: l.color || '999' }
+        ),
+        createdAt: data.created_at,
+        updatedAt: data.updated_at,
+        isPullRequest: !!data.pull_request
+      }
+    }
+  } catch (err: any) {
+    return {
+      success: false as const,
+      error: err?.message || 'Impossible de charger l’issue GitHub'
+    }
+  }
+}

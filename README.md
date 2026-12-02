@@ -24,6 +24,10 @@ cd DevFollowUp
 npm install
 npm run dev
 ```
+## screenshots
+
+![baord 0 v0.jpg](docs/maquettes/baord%200%20v0.jpg)
+![baord 2 v0.jpg](docs/maquettes/baord%202%20v0.jpg)
 
 ## Packaging
 
@@ -44,18 +48,6 @@ src/
       pages/     # Dashboard, ProjectDetail, NewProject, Settings
       types/     # Types partagés
 ```
-
-
-## Current screen in development
-
-![baord 0 v0.jpg](docs/maquettes/baord%200%20v0.jpg)
-
-![baord 1 v0.jpg](docs/maquettes/baord%201%20v0.jpg)
-
-![baord 2 v0.jpg](docs/maquettes/baord%202%20v0.jpg)
-
-
-
 
 ## Prochaines étapes
 

@@ -33,7 +33,16 @@ const api = {
   // GitHub
   fetchGitHubRepo: (urlOrSlug: string) => ipcRenderer.invoke('github:fetch-repo', urlOrSlug),
   cloneGitHubRepo: (cloneUrl: string, targetParentDir: string, repoName: string) =>
-    ipcRenderer.invoke('github:clone', cloneUrl, targetParentDir, repoName)
+    ipcRenderer.invoke('github:clone', cloneUrl, targetParentDir, repoName),
+  fetchGitHubIssue: (owner: string, repo: string, issueNumber: number) =>
+    ipcRenderer.invoke('github:fetch-issue', owner, repo, issueNumber),
+
+  // OAuth
+  oauthStart: (clientId: string) => ipcRenderer.invoke('oauth:start', clientId),
+  oauthPoll: (clientId: string, deviceCode: string, interval: number, expiresIn: number) =>
+    ipcRenderer.invoke('oauth:poll', clientId, deviceCode, interval, expiresIn),
+  oauthVerify: (token: string) => ipcRenderer.invoke('oauth:verify', token),
+  oauthLogout: () => ipcRenderer.invoke('oauth:logout')
 }
 
 contextBridge.exposeInMainWorld('api', api)
